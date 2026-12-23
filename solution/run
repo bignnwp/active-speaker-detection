@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""/solution/run <задача> /in <файл ответов> [--variant av|v]. Пример формата: отвечает наугад.
+Задачи, которые не сделаны, - выход с кодом 3."""
+import csv, json, os, random, sys, zlib
+
+task, inp, out = sys.argv[1], sys.argv[2], sys.argv[3]
+rnd = random.Random(0)
+if task == "asd":
+    # причинно: решение для строки зависит только от самой строки (хеш ключа), не от будущих кадров
+    with open(os.path.join(inp, "faces.csv"), newline="") as f, open(out, "w", newline="") as g:
+        w = csv.writer(g)
+        w.writerow(["clip_id", "t_s", "face_id", "score", "speaking"])
+        for r in csv.DictReader(f):
+            s = (zlib.crc32(f"{r['clip_id']}|{r['face_id']}|{r['t_s']}".encode()) % 1000) / 1000
+            w.writerow([r["clip_id"], r["t_s"], r["face_id"], f"{s:.3f}", int(s > 0.5)])
+elif task in ("age", "mood", "gestures"):
+    meta = json.load(open(os.path.join(inp, "meta.json")))
+    col = {"age": "age_group", "mood": "mood", "gestures": "gesture"}[task]
+    with open(out, "w", newline="") as g:
+        w = csv.writer(g)
+        w.writerow(["id", col])
+        for fn in sorted(os.listdir(os.path.join(inp, "img"))):
+            w.writerow([fn.rsplit(".", 1)[0], rnd.choice(meta["classes"])])
+else:
+    sys.exit(3)

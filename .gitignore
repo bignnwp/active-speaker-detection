@@ -1,0 +1,61 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Local datasets
+data/asd/dev/input/
+data/asd/dev/raw/
+data/asd/dev/visual_dataset.npz
+data/asd/dev/audio_predictions.npz
+data/asd/dev/audio_train_predictions.npz
+data/asd/dev/visual_predictions.npz
+data/asd/dev/fusion_predictions.npz
+data/asd/dev/fusion_oof_predictions.npz
+data/asd/dev/error_previews/
+
+# Temporary files
+*.log
+*.tmp
+project_inventory.txt
+python_scripts.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Additional local environments
+.venv_mediapipe/
+
+# Generated folders and previews
+build/
+asd_face_preview/
+asd_track_preview/
+
+# Local executables
+ffmpeg.exe
+ffprobe.exe
+
+# Generated model artifacts
+*.joblib
+*.pkl
+
+# Generated images
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.bmp
+
+data/
