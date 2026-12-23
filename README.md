@@ -37,7 +37,7 @@ Fusion улучшила F1 на 0.0231 относительно аудиомод
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-
+```
 
 Запуск эксперимента
 python build_visual_dataset.py
