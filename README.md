@@ -39,7 +39,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Запуск эксперимента
+## Запуск эксперимента
 python build_visual_dataset.py
 python train_visual_model.py
 python build_audio_predictions.py
@@ -49,7 +49,7 @@ python inspect_selected_errors.py
 
 
 Данные должны находиться в data/asd/dev/. Исходные видео и аудиофайлы в репозиторий не включаются.
-Артефакты
+## Артефакты
 Результаты сохраняются в data/asd/dev/:
 - visual_dataset.npz
 - audio_predictions.npz
@@ -57,10 +57,10 @@ python inspect_selected_errors.py
 - fusion_oof_predictions.npz
 - clip_error_analysis.csv
 - selected_clip_errors.csv
-Ограничения
+## Ограничения
 - Оценка fusion выполнена на одном отложенном разбиении: 24 тестовых клипа.
 - Визуальная модель использует базовые HOG-признаки, а не полноценную модель распознавания артикуляции.
 - Движение рта не всегда означает речь.
 - Система является исследовательским прототипом, а не готовым промышленным решением.
-Воспроизводимость
+## Воспроизводимость
 Для основного эксперимента используется разбиение по клипам с seed=42. OOF-предсказания базовых моделей формируются с помощью GroupKFold по идентификаторам клипов.
